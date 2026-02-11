@@ -1,0 +1,44 @@
+# Core Backend
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# Database
+psycopg2-binary
+asyncpg
+sqlalchemy
+
+# Caching
+redis
+
+# AI/LLM
+openai
+langchain
+langchain-openai
+langchain-community
+
+# OCR & Image Processing (Bill Verification)
+pytesseract
+opencv-python
+pdf2image
+# Pillow==10.2.0
+
+# NLP
+spacy
+
+# Report Generation
+reportlab
+openpyxl
+
+# Utilities
+python-dotenv
+httpx
+python-jose[cryptography]
+passlib[bcrypt]
+python-dateutil
+
+# Testing
+pytest
+pytest-asyncio

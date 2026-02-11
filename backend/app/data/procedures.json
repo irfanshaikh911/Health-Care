@@ -1,0 +1,335 @@
+[
+    {
+        "procedure_id": "PROC001",
+        "name": "Knee Replacement",
+        "category": "Orthopedics",
+        "description": "Total knee replacement surgery to replace damaged knee joint",
+        "duration_days": 10,
+        "recovery_weeks": 12,
+        "cost_range": {
+            "min": 250000,
+            "max": 500000,
+            "average": 375000
+        },
+        "bis_standard_price": 350000,
+        "includes": [
+            "Surgery",
+            "Implant",
+            "Anesthesia",
+            "ICU (3 days)",
+            "Room (7 days)",
+            "Physiotherapy",
+            "Medications",
+            "Follow-up consultations"
+        ],
+        "prerequisites": [
+            "X-Ray",
+            "Blood Tests",
+            "ECG",
+            "Physician Clearance"
+        ],
+        "success_rate": 95,
+        "common_complications": [
+            "Infection",
+            "Blood clots",
+            "Stiffness"
+        ],
+        "insurance_coverage": "Usually 80-100% covered"
+    },
+    {
+        "procedure_id": "PROC002",
+        "name": "Hip Replacement",
+        "category": "Orthopedics",
+        "description": "Total hip replacement surgery",
+        "duration_days": 10,
+        "recovery_weeks": 12,
+        "cost_range": {
+            "min": 220000,
+            "max": 450000,
+            "average": 335000
+        },
+        "bis_standard_price": 320000,
+        "includes": [
+            "Surgery",
+            "Implant",
+            "Anesthesia",
+            "ICU (3 days)",
+            "Room (7 days)",
+            "Physiotherapy",
+            "Medications"
+        ],
+        "prerequisites": [
+            "X-Ray",
+            "Blood Tests",
+            "ECG"
+        ],
+        "success_rate": 94,
+        "common_complications": [
+            "Dislocation",
+            "Infection",
+            "Leg length difference"
+        ],
+        "insurance_coverage": "Usually 80-100% covered"
+    },
+    {
+        "procedure_id": "PROC003",
+        "name": "Angioplasty",
+        "category": "Cardiology",
+        "description": "Coronary angioplasty with stent placement",
+        "duration_days": 5,
+        "recovery_weeks": 4,
+        "cost_range": {
+            "min": 120000,
+            "max": 300000,
+            "average": 210000
+        },
+        "bis_standard_price": 200000,
+        "includes": [
+            "Procedure",
+            "Stent",
+            "Anesthesia",
+            "ICU (2 days)",
+            "Room (3 days)",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Angiography",
+            "Blood Tests",
+            "ECG",
+            "Echocardiogram"
+        ],
+        "success_rate": 92,
+        "common_complications": [
+            "Bleeding",
+            "Artery damage",
+            "Heart attack"
+        ],
+        "insurance_coverage": "Usually 70-90% covered"
+    },
+    {
+        "procedure_id": "PROC004",
+        "name": "Bypass Surgery",
+        "category": "Cardiology",
+        "description": "Coronary artery bypass graft surgery",
+        "duration_days": 14,
+        "recovery_weeks": 12,
+        "cost_range": {
+            "min": 280000,
+            "max": 600000,
+            "average": 440000
+        },
+        "bis_standard_price": 420000,
+        "includes": [
+            "Surgery",
+            "Anesthesia",
+            "ICU (5 days)",
+            "Room (9 days)",
+            "Medications",
+            "Cardiac Rehabilitation"
+        ],
+        "prerequisites": [
+            "Angiography",
+            "Blood Tests",
+            "ECG",
+            "Chest X-Ray"
+        ],
+        "success_rate": 90,
+        "common_complications": [
+            "Bleeding",
+            "Infection",
+            "Irregular heartbeat"
+        ],
+        "insurance_coverage": "Usually 80-100% covered"
+    },
+    {
+        "procedure_id": "PROC005",
+        "name": "Cataract Surgery",
+        "category": "Ophthalmology",
+        "description": "Removal of clouded lens and replacement with artificial lens",
+        "duration_days": 1,
+        "recovery_weeks": 2,
+        "cost_range": {
+            "min": 25000,
+            "max": 70000,
+            "average": 47500
+        },
+        "bis_standard_price": 45000,
+        "includes": [
+            "Surgery",
+            "Intraocular Lens",
+            "Medications",
+            "Follow-up"
+        ],
+        "prerequisites": [
+            "Eye Examination",
+            "Biometry"
+        ],
+        "success_rate": 98,
+        "common_complications": [
+            "Infection",
+            "Inflammation",
+            "Retinal detachment"
+        ],
+        "insurance_coverage": "Usually 60-80% covered"
+    },
+    {
+        "procedure_id": "PROC006",
+        "name": "Appendectomy",
+        "category": "General Surgery",
+        "description": "Surgical removal of appendix",
+        "duration_days": 3,
+        "recovery_weeks": 2,
+        "cost_range": {
+            "min": 35000,
+            "max": 90000,
+            "average": 62500
+        },
+        "bis_standard_price": 60000,
+        "includes": [
+            "Surgery",
+            "Anesthesia",
+            "ICU (1 day)",
+            "Room (2 days)",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Blood Tests",
+            "Ultrasound/CT Scan"
+        ],
+        "success_rate": 99,
+        "common_complications": [
+            "Infection",
+            "Abscess"
+        ],
+        "insurance_coverage": "Usually 80-100% covered"
+    },
+    {
+        "procedure_id": "PROC007",
+        "name": "Normal Delivery",
+        "category": "Gynecology",
+        "description": "Vaginal childbirth",
+        "duration_days": 2,
+        "recovery_weeks": 6,
+        "cost_range": {
+            "min": 18000,
+            "max": 55000,
+            "average": 36500
+        },
+        "bis_standard_price": 35000,
+        "includes": [
+            "Delivery",
+            "Room (2 days)",
+            "Newborn Care",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Prenatal Care",
+            "Blood Tests",
+            "Ultrasound"
+        ],
+        "success_rate": 95,
+        "common_complications": [
+            "Perineal tears",
+            "Excessive bleeding"
+        ],
+        "insurance_coverage": "Usually 70-90% covered"
+    },
+    {
+        "procedure_id": "PROC008",
+        "name": "C-Section",
+        "category": "Gynecology",
+        "description": "Cesarean section delivery",
+        "duration_days": 4,
+        "recovery_weeks": 8,
+        "cost_range": {
+            "min": 45000,
+            "max": 120000,
+            "average": 82500
+        },
+        "bis_standard_price": 80000,
+        "includes": [
+            "Surgery",
+            "Anesthesia",
+            "Room (4 days)",
+            "Newborn Care",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Prenatal Care",
+            "Blood Tests",
+            "Ultrasound"
+        ],
+        "success_rate": 96,
+        "common_complications": [
+            "Infection",
+            "Bleeding",
+            "Blood clots"
+        ],
+        "insurance_coverage": "Usually 70-90% covered"
+    },
+    {
+        "procedure_id": "PROC009",
+        "name": "Kidney Stone Removal",
+        "category": "Urology",
+        "description": "Lithotripsy or surgical removal of kidney stones",
+        "duration_days": 3,
+        "recovery_weeks": 2,
+        "cost_range": {
+            "min": 55000,
+            "max": 140000,
+            "average": 97500
+        },
+        "bis_standard_price": 95000,
+        "includes": [
+            "Procedure",
+            "Anesthesia",
+            "ICU (1 day)",
+            "Room (2 days)",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Ultrasound/CT Scan",
+            "Blood Tests",
+            "Urine Tests"
+        ],
+        "success_rate": 93,
+        "common_complications": [
+            "Bleeding",
+            "Infection",
+            "Ureteral injury"
+        ],
+        "insurance_coverage": "Usually 70-85% covered"
+    },
+    {
+        "procedure_id": "PROC010",
+        "name": "Hernia Repair",
+        "category": "General Surgery",
+        "description": "Surgical repair of hernia",
+        "duration_days": 2,
+        "recovery_weeks": 4,
+        "cost_range": {
+            "min": 45000,
+            "max": 100000,
+            "average": 72500
+        },
+        "bis_standard_price": 70000,
+        "includes": [
+            "Surgery",
+            "Mesh (if required)",
+            "Anesthesia",
+            "Room (2 days)",
+            "Medications"
+        ],
+        "prerequisites": [
+            "Physical Examination",
+            "Ultrasound"
+        ],
+        "success_rate": 95,
+        "common_complications": [
+            "Recurrence",
+            "Infection",
+            "Chronic pain"
+        ],
+        "insurance_coverage": "Usually 75-90% covered"
+    }
+]

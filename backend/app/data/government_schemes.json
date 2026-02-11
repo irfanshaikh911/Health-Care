@@ -1,0 +1,284 @@
+[
+    {
+        "scheme_id": "SCH001",
+        "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+        "type": "Central Government",
+        "description": "World's largest health insurance scheme providing coverage of ₹5 lakh per family per year",
+        "max_coverage": 500000,
+        "eligibility": {
+            "income_level": "BPL",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "All India"
+            ],
+            "family_size_max": 999
+        },
+        "benefits": [
+            "Cashless treatment at empaneled hospitals",
+            "Covers pre and post hospitalization",
+            "No cap on family size and age",
+            "Covers pre-existing conditions"
+        ],
+        "covered_procedures": [
+            "All secondary and tertiary care procedures"
+        ],
+        "application_process": "Through Ayushman Bharat Health and Wellness Centers or online portal",
+        "website": "https://pmjay.gov.in",
+        "helpline": "14555"
+    },
+    {
+        "scheme_id": "SCH002",
+        "name": "Mahatma Jyotiba Phule Jan Arogya Yojana (MJPJAY)",
+        "type": "State Government - Maharashtra",
+        "description": "Maharashtra state health insurance scheme",
+        "max_coverage": 150000,
+        "eligibility": {
+            "income_level": "BPL and Yellow Ration Card holders",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "Maharashtra"
+            ],
+            "family_size_max": 5
+        },
+        "benefits": [
+            "Cashless treatment",
+            "Covers 971 medical and surgical procedures",
+            "Follow-up care for 15 days post-discharge"
+        ],
+        "covered_procedures": [
+            "Cardiac surgeries",
+            "Neurosurgery",
+            "Cancer treatment",
+            "Joint replacement"
+        ],
+        "application_process": "Through district hospitals or online",
+        "website": "https://www.jeevandayee.gov.in",
+        "helpline": "104"
+    },
+    {
+        "scheme_id": "SCH003",
+        "name": "Employees' State Insurance (ESI)",
+        "type": "Central Government - Employee Scheme",
+        "description": "Health insurance for organized sector employees",
+        "max_coverage": 999999,
+        "eligibility": {
+            "income_level": "Employees earning up to ₹21,000/month",
+            "age_min": 18,
+            "age_max": 65,
+            "states": [
+                "All India"
+            ],
+            "employment_required": true
+        },
+        "benefits": [
+            "Medical care for self and family",
+            "Maternity benefit",
+            "Disability benefit",
+            "Unemployment allowance"
+        ],
+        "covered_procedures": [
+            "All medical treatments",
+            "Maternity care",
+            "Disability treatment"
+        ],
+        "application_process": "Through employer",
+        "website": "https://www.esic.nic.in",
+        "helpline": "1800-11-2526"
+    },
+    {
+        "scheme_id": "SCH004",
+        "name": "Central Government Health Scheme (CGHS)",
+        "type": "Central Government - Employee Scheme",
+        "description": "Health scheme for central government employees and pensioners",
+        "max_coverage": 999999,
+        "eligibility": {
+            "income_level": "Central Government Employees",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "All India"
+            ],
+            "employment_required": true
+        },
+        "benefits": [
+            "Comprehensive medical care",
+            "Cashless treatment at empaneled hospitals",
+            "Covers dependents"
+        ],
+        "covered_procedures": [
+            "All medical treatments"
+        ],
+        "application_process": "Through employer/pension office",
+        "website": "https://cghs.gov.in",
+        "helpline": "1800-11-8181"
+    },
+    {
+        "scheme_id": "SCH005",
+        "name": "Rashtriya Swasthya Bima Yojana (RSBY)",
+        "type": "Central Government",
+        "description": "Health insurance for BPL families",
+        "max_coverage": 30000,
+        "eligibility": {
+            "income_level": "BPL",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "All India"
+            ],
+            "family_size_max": 5
+        },
+        "benefits": [
+            "Cashless hospitalization",
+            "Covers pre-existing conditions",
+            "Maternity benefit"
+        ],
+        "covered_procedures": [
+            "Most common surgeries and treatments"
+        ],
+        "application_process": "Through local authorities",
+        "website": "http://www.rsby.gov.in",
+        "helpline": "1800-11-4477"
+    },
+    {
+        "scheme_id": "SCH006",
+        "name": "Aam Aadmi Bima Yojana (AABY)",
+        "type": "Central Government",
+        "description": "Life and disability insurance for rural landless households",
+        "max_coverage": 75000,
+        "eligibility": {
+            "income_level": "BPL - Rural landless households",
+            "age_min": 18,
+            "age_max": 59,
+            "states": [
+                "All India"
+            ],
+            "rural_only": true
+        },
+        "benefits": [
+            "Natural death coverage: ₹30,000",
+            "Accidental death: ₹75,000",
+            "Permanent disability: ₹75,000",
+            "Partial disability: ₹37,500"
+        ],
+        "covered_procedures": [
+            "Death and disability benefits"
+        ],
+        "application_process": "Through LIC and nodal agencies",
+        "website": "https://www.licindia.in",
+        "helpline": "1800-22-4077"
+    },
+    {
+        "scheme_id": "SCH007",
+        "name": "Janani Suraksha Yojana (JSY)",
+        "type": "Central Government - Maternity",
+        "description": "Safe motherhood intervention scheme",
+        "max_coverage": 6000,
+        "eligibility": {
+            "income_level": "BPL and SC/ST",
+            "age_min": 18,
+            "age_max": 45,
+            "states": [
+                "All India"
+            ],
+            "gender": "Female",
+            "pregnancy_required": true
+        },
+        "benefits": [
+            "Cash assistance for institutional delivery",
+            "Free delivery care",
+            "Post-delivery care"
+        ],
+        "covered_procedures": [
+            "Institutional delivery",
+            "Antenatal care",
+            "Postnatal care"
+        ],
+        "application_process": "Through ANM/ASHA workers",
+        "website": "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=841&lid=309",
+        "helpline": "104"
+    },
+    {
+        "scheme_id": "SCH008",
+        "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+        "type": "Central Government - Accident Insurance",
+        "description": "Accident insurance scheme",
+        "max_coverage": 200000,
+        "eligibility": {
+            "income_level": "All",
+            "age_min": 18,
+            "age_max": 70,
+            "states": [
+                "All India"
+            ],
+            "bank_account_required": true
+        },
+        "benefits": [
+            "Accidental death: ₹2 lakh",
+            "Permanent total disability: ₹2 lakh",
+            "Permanent partial disability: ₹1 lakh"
+        ],
+        "covered_procedures": [
+            "Accident-related treatments"
+        ],
+        "application_process": "Through bank",
+        "website": "https://www.jansuraksha.gov.in",
+        "helpline": "1800-180-1111",
+        "premium_annual": 12
+    },
+    {
+        "scheme_id": "SCH009",
+        "name": "Niramaya Health Insurance Scheme",
+        "type": "Central Government - Disability",
+        "description": "Health insurance for persons with disabilities",
+        "max_coverage": 100000,
+        "eligibility": {
+            "income_level": "BPL with disability",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "All India"
+            ],
+            "disability_required": true
+        },
+        "benefits": [
+            "Cashless treatment",
+            "Covers pre-existing conditions",
+            "Rehabilitation services"
+        ],
+        "covered_procedures": [
+            "All treatments related to disability"
+        ],
+        "application_process": "Through district disability rehabilitation centers",
+        "website": "http://www.nhfdc.nic.in",
+        "helpline": "1800-11-0016"
+    },
+    {
+        "scheme_id": "SCH010",
+        "name": "Universal Health Insurance Scheme (UHIS)",
+        "type": "Central Government",
+        "description": "Health insurance for poor families",
+        "max_coverage": 100000,
+        "eligibility": {
+            "income_level": "BPL and marginally above BPL",
+            "age_min": 0,
+            "age_max": 999,
+            "states": [
+                "All India"
+            ],
+            "family_size_max": 5
+        },
+        "benefits": [
+            "Hospitalization expenses",
+            "Pre and post hospitalization",
+            "Day care procedures"
+        ],
+        "covered_procedures": [
+            "Most medical and surgical procedures"
+        ],
+        "application_process": "Through insurance companies and banks",
+        "website": "https://www.india.gov.in",
+        "helpline": "1800-11-0001"
+    }
+]

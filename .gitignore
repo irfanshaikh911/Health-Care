@@ -1,0 +1,373 @@
+# HealthClear Platform - Git Ignore File
+
+# ============================================
+# Python / Backend
+# ============================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+backend/venv/
+backend/env/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Python distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================
+# Node.js / Frontend
+# ============================================
+
+# Dependencies
+node_modules/
+frontend-app/node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+frontend-app/coverage/
+
+# Production build
+/build
+/dist
+frontend-app/build/
+frontend-app/dist/
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.log
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite
+.vite/
+frontend-app/.vite/
+
+# ============================================
+# Database
+# ============================================
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# PostgreSQL
+*.sql
+
+# ============================================
+# Uploads / User Data
+# ============================================
+
+# Uploaded files
+uploads/
+backend/uploads/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.gif
+!**/public/**/*.png
+!**/public/**/*.jpg
+!**/assets/**/*.png
+!**/assets/**/*.jpg
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# ============================================
+# OS Files
+# ============================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
+# IDE / Editor
+# ============================================
+
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+tags
+[._]*.un~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ============================================
+# Project Specific
+# ============================================
+
+# Test scripts (keep in repo but ignore outputs)
+test_output/
+test_results/
+
+# Generated data (keep generators, ignore generated files)
+# backend/app/data/hospitals.json  # Uncomment if you want to regenerate
+# backend/app/data/procedures.json
+# backend/app/data/government_schemes.json
+# backend/app/data/bis_standards.json
+
+# API documentation
+api_docs/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# ============================================
+# Security / Sensitive
+# ============================================
+
+# API Keys and secrets
+secrets/
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa*
+*.ppk
+
+# Configuration files with sensitive data
+config.local.json
+secrets.json
+
+# ============================================
+# Build artifacts
+# ============================================
+
+# Python build
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# JavaScript/TypeScript build
+*.tsbuildinfo
+
+# ============================================
+# Cache
+# ============================================
+
+# General cache
+.cache/
+*.cache
+
+# ESLint
+.eslintcache
+
+# Parcel
+.parcel-cache/
+
+# Next.js
+.next/
+out/
+
+# Nuxt.js
+.nuxt/
+
+# Gatsby
+.cache/
+public/
+
+# ============================================
+# Documentation
+# ============================================
+
+# Sphinx documentation
+docs/_build/
+
+# ============================================
+# Miscellaneous
+# ============================================
+
+# Package manager lock files (optional - uncomment if needed)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# System files
+.Spotlight-V100
+.Trashes
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Compiled source
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so

@@ -1,0 +1,230 @@
+{
+    "bis_standard": "IS 19493:2025",
+    "title": "Healthcare Services - Pricing and Billing Standards",
+    "effective_date": "2025-01-01",
+    "procedures": {
+        "Knee Replacement": {
+            "standard_price": 350000,
+            "acceptable_range": {
+                "min": 280000,
+                "max": 450000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Implant",
+                "Anesthesia",
+                "ICU",
+                "Room",
+                "Physiotherapy"
+            ]
+        },
+        "Hip Replacement": {
+            "standard_price": 320000,
+            "acceptable_range": {
+                "min": 250000,
+                "max": 420000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Implant",
+                "Anesthesia",
+                "ICU",
+                "Room"
+            ]
+        },
+        "Angioplasty": {
+            "standard_price": 200000,
+            "acceptable_range": {
+                "min": 140000,
+                "max": 280000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Procedure",
+                "Stent",
+                "ICU",
+                "Room"
+            ]
+        },
+        "Bypass Surgery": {
+            "standard_price": 420000,
+            "acceptable_range": {
+                "min": 300000,
+                "max": 550000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Anesthesia",
+                "ICU",
+                "Room",
+                "Cardiac Rehabilitation"
+            ]
+        },
+        "Cataract Surgery": {
+            "standard_price": 45000,
+            "acceptable_range": {
+                "min": 28000,
+                "max": 65000
+            },
+            "overcharge_threshold_percent": 25,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Intraocular Lens"
+            ]
+        },
+        "Appendectomy": {
+            "standard_price": 60000,
+            "acceptable_range": {
+                "min": 38000,
+                "max": 85000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Anesthesia",
+                "Room"
+            ]
+        },
+        "Normal Delivery": {
+            "standard_price": 35000,
+            "acceptable_range": {
+                "min": 20000,
+                "max": 50000
+            },
+            "overcharge_threshold_percent": 25,
+            "mandatory_inclusions": [
+                "Delivery",
+                "Room",
+                "Newborn Care"
+            ]
+        },
+        "C-Section": {
+            "standard_price": 80000,
+            "acceptable_range": {
+                "min": 50000,
+                "max": 115000
+            },
+            "overcharge_threshold_percent": 20,
+            "mandatory_inclusions": [
+                "Surgery",
+                "Anesthesia",
+                "Room",
+                "Newborn Care"
+            ]
+        }
+    },
+    "room_charges": {
+        "general_ward": {
+            "standard_price_per_day": 1800,
+            "acceptable_range": {
+                "min": 1200,
+                "max": 2800
+            }
+        },
+        "semi_private": {
+            "standard_price_per_day": 3500,
+            "acceptable_range": {
+                "min": 2500,
+                "max": 5000
+            }
+        },
+        "private": {
+            "standard_price_per_day": 7000,
+            "acceptable_range": {
+                "min": 5000,
+                "max": 10000
+            }
+        },
+        "icu": {
+            "standard_price_per_day": 12000,
+            "acceptable_range": {
+                "min": 8000,
+                "max": 18000
+            }
+        }
+    },
+    "consultation_fees": {
+        "general_physician": {
+            "standard_price": 600,
+            "acceptable_range": {
+                "min": 400,
+                "max": 1000
+            }
+        },
+        "specialist": {
+            "standard_price": 1200,
+            "acceptable_range": {
+                "min": 800,
+                "max": 2000
+            }
+        },
+        "super_specialist": {
+            "standard_price": 1800,
+            "acceptable_range": {
+                "min": 1200,
+                "max": 2500
+            }
+        }
+    },
+    "diagnostic_tests": {
+        "Blood Test (Complete)": {
+            "standard_price": 500,
+            "acceptable_range": {
+                "min": 300,
+                "max": 800
+            }
+        },
+        "X-Ray": {
+            "standard_price": 400,
+            "acceptable_range": {
+                "min": 250,
+                "max": 700
+            }
+        },
+        "CT Scan": {
+            "standard_price": 4000,
+            "acceptable_range": {
+                "min": 2500,
+                "max": 6000
+            }
+        },
+        "MRI": {
+            "standard_price": 6000,
+            "acceptable_range": {
+                "min": 4000,
+                "max": 9000
+            }
+        },
+        "Ultrasound": {
+            "standard_price": 800,
+            "acceptable_range": {
+                "min": 500,
+                "max": 1500
+            }
+        },
+        "ECG": {
+            "standard_price": 300,
+            "acceptable_range": {
+                "min": 200,
+                "max": 500
+            }
+        },
+        "Echocardiogram": {
+            "standard_price": 2000,
+            "acceptable_range": {
+                "min": 1200,
+                "max": 3500
+            }
+        }
+    },
+    "compliance_rules": {
+        "itemized_billing_required": true,
+        "price_display_required": true,
+        "advance_estimate_required": true,
+        "emergency_surcharge_max_percent": 15,
+        "package_discount_min_percent": 10
+    }
+}

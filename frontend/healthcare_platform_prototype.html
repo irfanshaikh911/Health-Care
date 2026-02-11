@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthClear - Patient-Centric Healthcare Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Screen Container */
+        .screen-container {
+            background: white;
+            border-radius: 12px;
+            margin: 2rem auto;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .screen-container.active {
+            display: block;
+        }
+
+        /* Screen Selector */
+        .screen-selector {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .screen-btn {
+            background: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .screen-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .screen-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #5568d3;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Provider Card */
+        .provider-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .provider-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .provider-info {
+            flex: 1;
+        }
+
+        .provider-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .provider-specialty {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .stars {
+            color: #f59e0b;
+            font-size: 1.2rem;
+        }
+
+        .rating-count {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #e0e7ff;
+            color: #4c51bf;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .provider-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        /* Cost Comparison */
+        .cost-comparison {
+            margin: 2rem 0;
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .price.low {
+            color: #10b981;
+        }
+
+        .price.medium {
+            color: #f59e0b;
+        }
+
+        .price.high {
+            color: #ef4444;
+        }
+
+        /* Cost Breakdown */
+        .cost-breakdown {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #667eea;
+        }
+
+        /* Treatment Options */
+        .treatment-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .treatment-option:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .treatment-option.selected {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .treatment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .success-rate {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .pros, .cons {
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .pros {
+            background: #d1fae5;
+        }
+
+        .cons {
+            background: #fee2e2;
+        }
+
+        .pros h4 {
+            color: #065f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .cons h4 {
+            color: #991b1b;
+            margin-bottom: 0.5rem;
+        }
+
+        .pros ul, .cons ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pros li, .cons li {
+            padding: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+
+        .pros li:before {
+            content: "✓ ";
+            color: #065f46;
+            font-weight: bold;
+        }
+
+        .cons li:before {
+            content: "× ";
+            color: #991b1b;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 2rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        /* Insurance Card */
+        .insurance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .insurance-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            margin: 0.5rem 0;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .insurance-info {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .screen-selector {
+                gap: 0.5rem;
+            }
+
+            .screen-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">💙 HealthClear</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#providers">Find Providers</a></li>
+            <li><a href="#costs">Compare Costs</a></li>
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#account">My Account</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="screen-selector">
+            <button class="screen-btn active" onclick="showScreen('home')">🏠 Home</button>
+            <button class="screen-btn" onclick="showScreen('provider')">👨‍⚕️ Provider Search</button>
+            <button class="screen-btn" onclick="showScreen('cost')">💰 Cost Comparison</button>
+            <button class="screen-btn" onclick="showScreen('treatment')">🏥 Treatment Decision</button>
+            <button class="screen-btn" onclick="showScreen('insurance')">📋 My Coverage</button>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen-container active">
+            <div class="hero">
+                <h1>Make Informed Healthcare Decisions</h1>
+                <p>Compare costs, find quality providers, and choose the right treatment with confidence</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search procedures, providers, or conditions...">
+                    <button>Search</button>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>💰 Transparent Pricing</h3>
+                    <p>See real costs before treatment. Compare prices across providers and get accurate out-of-pocket estimates with your insurance.</p>
+                </div>
+                <div class="card">
+                    <h3>⭐ Quality Ratings</h3>
+                    <p>Evidence-based provider ratings with clinical outcomes, patient reviews, and success rates for informed decisions.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Personalized Recommendations</h3>
+                    <p>AI-powered suggestions matched to your condition, insurance, location, and preferences.</p>
+                </div>
+                <div class="card">
+                    <h3>📅 Easy Scheduling</h3>
+                    <p>Book appointments directly with providers. View availability and get confirmed booking in seconds.</p>
+                </div>
+                <div class="card">
+                    <h3>🔒 Your Privacy Protected</h3>
+                    <p>HIPAA-compliant platform with bank-level encryption. Your health data stays secure and private.</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Track Your Care</h3>
+                    <p>Manage appointments, track costs, and monitor your health journey all in one place.</p>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Your 2026 Deductible Progress</span>
+                    <span>$1,200 / $2,000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provider Search Screen -->
+        <div id="provider-screen" class="screen-container">
+            <h1>Find the Right Provider</h1>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Specialty, name, or condition..." value="Cardiologist">
+                    <button>Search</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">In-Network</button>
+                <button class="filter-btn">Accepting New Patients</button>
+                <button class="filter-btn">Telehealth Available</button>
+                <button class="filter-btn">Top Rated (4.5+)</button>
+                <button class="filter-btn">Within 10 miles</button>
+            </div>
+
+            <p style="color: #718096; margin: 1rem 0;">Showing 24 providers in your network</p>
+
+            <div class="provider-card">
+                <div class="provider-avatar">JC</div>
+                <div class="provider-info">
+                    <div class="provider-name">Dr. Jennifer Chen, MD</div>
+                    <div class="provider-specialty">Interventional Cardiology • 15 years experience</div>
+                    
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">4.9 (287 reviews)</span>
+                    </div>
+
+                    <div class="badges">
+                        <span class="badge">Board Certified</span>
+                        <span class="badge">Top 1% Outcomes</span>
+                        <span class="badge">New Patients</span>
+                        <span class="badge">Telehealth</span>
+                    </div>
+
+                    <div class="provider-stats">
+                        <div class="stat">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1.2%</div>
+                            <div class="stat-label">Complication Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3 days</div>
+                            <div class="stat-label">Avg. Wait Time</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #718096; margin: 1rem 0;">
+                        <strong>Location:</strong> Heart Health Center, 123 Medical Plaza, Suite 500<br>
+                        <strong>Next Available:</strong> Tomorrow at 2:30 PM
+                    </p>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary">Book Appointment</button>
+                        <button class="btn btn-secondary">View Full Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="provider-card">
+                <div class="provider-avatar">RM</div>
+                <div class="provider-info">
+                    <div class="provider-name">Dr. Robert Martinez, MD</div>
+                    <div class="provider-specialty">General Cardiology • 22 years experience</div>
+                    
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">4.8 (412 reviews)</span>
+                    </div>
+
+                    <div class="badges">
+                        <span class="badge">Board Certified</span>
+                        <span class="badge">Research Active</span>
+                        <span class="badge">Spanish Speaking</span>
+                    </div>
+
+                    <div class="provider-stats">
+                        <div class="stat">
+                            <div class="stat-value">97%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5 days</div>
+                            <div class="stat-label">Avg. Wait Time</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4.9</div>
+                            <div class="stat-label">Bedside Manner</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #718096; margin: 1rem 0;">
+                        <strong>Location:</strong> Community Medical Group, 456 Health Drive<br>
+                        <strong>Next Available:</strong> Feb 15 at 10:00 AM
+                    </p>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary">Book Appointment</button>
+                        <button class="btn btn-secondary">View Full Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost Comparison Screen -->
+        <div id="cost-screen" class="screen-container">
+            <h1>Cost Comparison: Knee Arthroscopy</h1>
+            <p style="color: #718096; margin: 1rem 0;">Estimated costs with your insurance (Blue Cross Blue Shield PPO)</p>
+
+            <div class="cost-comparison">
+                <div class="comparison-header">
+                    <div>Provider / Facility</div>
+                    <div>Total Cost</div>
+                    <div>Your Estimated Cost</div>
+                    <div>Quality Rating</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div>
+                        <strong>City Orthopedic Center</strong><br>
+                        <small>Dr. Sarah Johnson • In-Network</small>
+                    </div>
+                    <div class="price low">$8,200</div>
+                    <div><strong>$1,640</strong></div>
+                    <div class="stars">★★★★★ 4.9</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div>
+                        <strong>Regional Medical Hospital</strong><br>
+                        <small>Dr. Michael Lee • In-Network</small>
+                    </div>
+                    <div class="price medium">$11,500</div>
+                    <div><strong>$2,300</strong></div>
+                    <div class="stars">★★★★☆ 4.7</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div>
+                        <strong>Premium Sports Medicine</strong><br>
+                        <small>Dr. James Wilson • Out-of-Network</small>
+                    </div>
+                    <div class="price high">$15,800</div>
+                    <div><strong>$4,740</strong></div>
+                    <div class="stars">★★★★★ 5.0</div>
+                </div>
+            </div>
+
+            <div class="cost-breakdown">
+                <h3 style="margin-bottom: 1rem;">Detailed Cost Breakdown - City Orthopedic Center</h3>
+                
+                <div class="breakdown-item">
+                    <span>Surgeon Fee (Dr. Johnson)</span>
+                    <span>$3,200</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Facility Fee (Outpatient Surgery Center)</span>
+                    <span>$2,800</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Anesthesia</span>
+                    <span>$1,400</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Medical Supplies & Equipment</span>
+                    <span>$600</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Pre-op & Post-op Care</span>
+                    <span>$200</span>
+                </div>
+                <div class="breakdown-item">
+                    <span><strong>Total Procedure Cost</strong></span>
+                    <span><strong>$8,200</strong></span>
+                </div>
+            </div>
+
+            <div class="cost-breakdown">
+                <h3 style="margin-bottom: 1rem;">Your Insurance Breakdown</h3>
+                
+                <div class="breakdown-item">
+                    <span>Total Procedure Cost</span>
+                    <span>$8,200</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Insurance Negotiated Rate</span>
+                    <span style="color: #10b981;">-$800</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Insurance Pays (80% after deductible)</span>
+                    <span style="color: #10b981;">-$5,920</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Applied to Deductible</span>
+                    <span>$800</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Your Co-insurance (20%)</span>
+                    <span>$840</span>
+                </div>
+                <div class="breakdown-item">
+                    <span><strong>Your Estimated Out-of-Pocket</strong></span>
+                    <span style="color: #667eea;"><strong>$1,640</strong></span>
+                </div>
+            </div>
+
+            <div style="background: #fef3c7; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                <strong>💡 Money-Saving Tip:</strong> You could save <strong>$660</strong> by choosing City Orthopedic Center over Regional Medical Hospital, with better quality ratings!
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary">Schedule with City Orthopedic</button>
+                <button class="btn btn-secondary">Save Comparison</button>
+            </div>
+        </div>
+
+        <!-- Treatment Decision Screen -->
+        <div id="treatment-screen" class="screen-container">
+            <h1>Treatment Options for Knee Osteoarthritis</h1>
+            <p style="color: #718096; margin: 1rem 0;">Based on your diagnosis, here are evidence-based treatment options:</p>
+
+            <div class="treatment-option selected">
+                <div class="treatment-header">
+                    <div>
+                        <h3>Physical Therapy & Exercise</h3>
+                        <p style="color: #718096;">Conservative treatment approach</p>
+                    </div>
+                    <div class="success-rate">78% Success Rate</div>
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <strong>Estimated Cost:</strong> $800 - $1,200 (12 sessions)<br>
+                    <strong>Recovery Time:</strong> 8-12 weeks<br>
+                    <strong>Evidence Level:</strong> Strong (Grade A recommendation)
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Non-invasive, lowest risk</li>
+                            <li>Improves overall fitness</li>
+                            <li>No downtime required</li>
+                            <li>Covered by most insurance</li>
+                            <li>Can be done at home</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Considerations</h4>
+                        <ul>
+                            <li>Requires consistent effort</li>
+                            <li>Results take time (8+ weeks)</li>
+                            <li>May not work for severe cases</li>
+                            <li>Needs ongoing maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary">Learn More About PT</button>
+            </div>
+
+            <div class="treatment-option">
+                <div class="treatment-header">
+                    <div>
+                        <h3>Corticosteroid Injections</h3>
+                        <p style="color: #718096;">Intermediate intervention</p>
+                    </div>
+                    <div class="success-rate">65% Success Rate</div>
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <strong>Estimated Cost:</strong> $300 - $600 per injection<br>
+                    <strong>Recovery Time:</strong> 1-2 days<br>
+                    <strong>Evidence Level:</strong> Moderate (Grade B recommendation)
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Quick pain relief (1-2 days)</li>
+                            <li>Minimally invasive</li>
+                            <li>Outpatient procedure</li>
+                            <li>Can be repeated if needed</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Considerations</h4>
+                        <ul>
+                            <li>Temporary relief (3-6 months)</li>
+                            <li>Limited to 3-4 injections/year</li>
+                            <li>Possible side effects</li>
+                            <li>Doesn't address root cause</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary">Learn More About Injections</button>
+            </div>
+
+            <div class="treatment-option">
+                <div class="treatment-header">
+                    <div>
+                        <h3>Arthroscopic Surgery</h3>
+                        <p style="color: #718096;">Surgical intervention</p>
+                    </div>
+                    <div class="success-rate">85% Success Rate</div>
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <strong>Estimated Cost:</strong> $8,200 - $15,800<br>
+                    <strong>Recovery Time:</strong> 4-6 weeks<br>
+                    <strong>Evidence Level:</strong> Moderate (Grade B for specific cases)
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Addresses structural damage</li>
+                            <li>High success rate</li>
+                            <li>Minimally invasive surgery</li>
+                            <li>Quick recovery vs. open surgery</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Considerations</h4>
+                        <ul>
+                            <li>Requires surgery & anesthesia</li>
+                            <li>Higher cost</li>
+                            <li>Recovery time needed</li>
+                            <li>Small risk of complications</li>
+                            <li>May still need PT afterward</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary">Learn More About Surgery</button>
+            </div>
+
+            <div style="background: #dbeafe; padding: 1.5rem; border-radius: 12px; margin: 2rem 0;">
+                <h3 style="margin-bottom: 1rem;">💬 Questions to Ask Your Doctor</h3>
+                <ul style="line-height: 2;">
+                    <li>Based on my X-rays and symptoms, which treatment do you recommend and why?</li>
+                    <li>What are my chances of avoiding surgery with conservative treatment?</li>
+                    <li>If I choose PT, how long before I should expect improvement?</li>
+                    <li>What would be the signs that I need to consider surgery?</li>
+                    <li>Are there any lifestyle changes that could help my condition?</li>
+                </ul>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary">Schedule Consultation</button>
+                <button class="btn btn-secondary">Get Second Opinion</button>
+            </div>
+        </div>
+
+        <!-- Insurance Coverage Screen -->
+        <div id="insurance-screen" class="screen-container">
+            <h1>My Insurance Coverage</h1>
+
+            <div class="insurance-card">
+                <h3>Blue Cross Blue Shield PPO</h3>
+                <div class="insurance-info">
+                    <div class="info-item">
+                        <div class="info-label">Member ID</div>
+                        <div class="info-value">XYZ123456789</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Group Number</div>
+                        <div class="info-value">GRP-00112</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Plan Type</div>
+                        <div class="info-value">PPO Gold</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Effective Date</div>
+                        <div class="info-value">Jan 1, 2026</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 2rem;">2026 Benefit Summary</h2>
+
+            <div class="cost-breakdown">
+                <div class="breakdown-item">
+                    <span>Annual Deductible</span>
+                    <span>$2,000</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Deductible Met (as of Feb 10)</span>
+                    <span style="color: #10b981;">$1,200 (60%)</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Remaining Deductible</span>
+                    <span style="color: #f59e0b;">$800</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Deductible Progress</span>
+                    <span>$1,200 / $2,000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <div class="cost-breakdown">
+                <div class="breakdown-item">
+                    <span>Out-of-Pocket Maximum</span>
+                    <span>$6,000</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Amount Applied to OOP Max</span>
+                    <span style="color: #10b981;">$2,450 (41%)</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Remaining Until Max</span>
+                    <span>$3,550</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Out-of-Pocket Maximum Progress</span>
+                    <span>$2,450 / $6,000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 41%;"></div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Coverage Details</h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Primary Care</h3>
+                    <p><strong>Copay:</strong> $25 per visit</p>
+                    <p><strong>Coverage:</strong> 100% after copay</p>
+                </div>
+                <div class="card">
+                    <h3>Specialist</h3>
+                    <p><strong>Copay:</strong> $50 per visit</p>
+                    <p><strong>Coverage:</strong> 80% after deductible</p>
+                </div>
+                <div class="card">
+                    <h3>Emergency Room</h3>
+                    <p><strong>Copay:</strong> $350 per visit</p>
+                    <p><strong>Coverage:</strong> 80% after deductible</p>
+                </div>
+                <div class="card">
+                    <h3>Prescription Drugs</h3>
+                    <p><strong>Generic:</strong> $10 copay</p>
+                    <p><strong>Brand:</strong> $40 copay</p>
+                    <p><strong>Specialty:</strong> 20% coinsurance</p>
+                </div>
+                <div class="card">
+                    <h3>Hospital Stay</h3>
+                    <p><strong>Coverage:</strong> 80% after deductible</p>
+                    <p><strong>Prior Auth:</strong> Required</p>
+                </div>
+                <div class="card">
+                    <h3>Mental Health</h3>
+                    <p><strong>Copay:</strong> $25 per visit</p>
+                    <p><strong>Coverage:</strong> Same as primary care</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 2rem;">Recent Claims</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <strong>Annual Physical</strong><br>
+                        <span style="color: #718096;">Dr. Martinez • Feb 5, 2026</span><br>
+                        <span style="color: #10b981;">✓ Covered 100% - Preventive care</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <strong>Cardiology Consultation</strong><br>
+                        <span style="color: #718096;">Dr. Chen • Jan 28, 2026</span><br>
+                        Total: $350 | You paid: $50 (copay)
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <strong>Knee MRI</strong><br>
+                        <span style="color: #718096;">City Imaging Center • Jan 15, 2026</span><br>
+                        Total: $1,500 | You paid: $1,150 (applied to deductible)
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary">Download Insurance Card</button>
+                <button class="btn btn-secondary">View All Claims</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen-container').forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.screen-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected screen
+            document.getElementById(screenName + '-screen').classList.add('active');
+
+            // Activate corresponding button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
